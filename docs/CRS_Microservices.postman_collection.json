@@ -1,0 +1,250 @@
+{
+	"info": {
+		"_postman_id": "a9e623cd-4e8e-481f-a65c-8e90b4c01b7d",
+		"name": "CRS Microservices API",
+		"description": "Postman collection for testing Course Service (port 8082) and Registration Service (port 8083).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Course Service (8082)",
+			"item": [
+				{
+					"name": "Search / List Courses",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/courses?keyword=Java&page=0&size=5&sort=tenMonHoc,asc",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"courses"
+							],
+							"query": [
+								{
+									"key": "keyword",
+									"value": "Java",
+									"description": "Từ khóa tìm kiếm theo tên môn học (không bắt buộc)"
+								},
+								{
+									"key": "page",
+									"value": "0",
+									"description": "Số trang (bắt đầu từ 0)"
+								},
+								{
+									"key": "size",
+									"value": "5",
+									"description": "Số bản ghi trên 1 trang"
+								},
+								{
+									"key": "sort",
+									"value": "tenMonHoc,asc",
+									"description": "Sắp xếp theo trường,asc/desc"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Course By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/courses/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"courses",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Course",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"tenMonHoc\": \"Lập trình Java Microservices\",\n  \"soTinChi\": 3,\n  \"soChoToiDa\": 30\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8082/courses",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"courses"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Course",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"tenMonHoc\": \"Lập trình Java Microservices Nâng Cấp\",\n  \"soTinChi\": 4,\n  \"soChoToiDa\": 35\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8082/courses/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"courses",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Course",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/courses/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"courses",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Internal - Reserve Seat",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/internal/courses/1/reserve-seat",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"internal",
+								"courses",
+								"1",
+								"reserve-seat"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Internal - Release Seat",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/internal/courses/1/release-seat",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8082",
+							"path": [
+								"internal",
+								"courses",
+								"1",
+								"release-seat"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "2. Registration Service (8083)",
+			"item": [
+				{
+					"name": "Register Course (Đăng ký)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"studentId\": 101,\n  \"courseId\": 1\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8083/registrations",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"registrations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel Registration (Hủy đăng ký)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8083/registrations/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8083",
+							"path": [
+								"registrations",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
